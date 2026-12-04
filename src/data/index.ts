@@ -1,0 +1,7 @@
+export { experience } from "@/data/experience";
+export { contact } from "@/data/contact";
+export { profile } from "@/data/profile";
+export { projects } from "@/data/projects";
+export { skills } from "@/data/skills";
+export { social } from "@/data/social-links";
+export type { ContactDetails, ExperienceEntry, Profile, Project, SkillGroup, SocialLinks } from "@/types/portfolio";

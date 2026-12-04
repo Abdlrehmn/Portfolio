@@ -1,0 +1,15 @@
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { AboutSection } from "@/components/sections/about-section";
+import { ContactSection } from "@/components/sections/contact-section";
+import { ExperienceSection } from "@/components/sections/experience-section";
+import { HeroSection } from "@/components/sections/hero-section";
+import { JourneySection } from "@/components/sections/journey-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
+import { ServicesSection } from "@/components/sections/services-section";
+import { SkillsSection } from "@/components/sections/skills-section";
+import { AnimatedBackground } from "@/components/animations/animated-background";
+
+export default function HomePage() {
+  return <><a className="skip-link" href="#main">Skip to content</a><AnimatedBackground /><div className="noise" aria-hidden="true" /><SiteHeader /><main id="main" className="min-h-screen"><HeroSection /><AboutSection /><SkillsSection /><ExperienceSection /><ProjectsSection /><ServicesSection /><JourneySection /><ContactSection /></main><SiteFooter /></>;
+}
