@@ -1,8 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { profile } from "@/data";
+import { MotionLink } from "@/components/ui/motion-link";
 
 const links = [
   ["Home", "home"],
@@ -15,8 +17,11 @@ const links = [
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -25,15 +30,18 @@ export function SiteHeader() {
       },
       { rootMargin: "-38% 0px -52% 0px" },
     );
+
     document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     if (!isOpen) return;
+
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIsOpen(false);
     };
+
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [isOpen]);
@@ -49,9 +57,12 @@ export function SiteHeader() {
     <header className="site-header" id="top">
       <nav className="nav shell" aria-label="Main navigation">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="AK — home">
-          <span className="brand-mark">AK<span>.</span></span>
-          <span className="brand-name">Abdul Rehman Khan</span>
+          <span className="brand-mark">
+            AK<span>.</span>
+          </span>
+          <span className="brand-name">{profile.name}</span>
         </a>
+
         <motion.button
           className="menu-toggle"
           type="button"
@@ -59,20 +70,48 @@ export function SiteHeader() {
           aria-controls="nav-links"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           onClick={() => setIsOpen((open) => !open)}
-          whileTap={{ scale: 0.94 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.94 }}
         >
-          {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              className="menu-toggle-icon"
+              key={isOpen ? "close" : "open"}
+              initial={reduceMotion ? false : { opacity: 0, rotate: -35, scale: 0.82 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0, rotate: 35, scale: 0.82 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+            >
+              {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            </motion.span>
+          </AnimatePresence>
         </motion.button>
+
         <div className={`nav-links${isOpen ? " is-open" : ""}`} id="nav-links">
           {links.map(([label, id]) => (
-            <a key={id} href={`#${id}`} onClick={closeMenu} className={active === id ? "is-active" : undefined}>
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={closeMenu}
+              className={active === id ? "is-active" : undefined}
+              aria-current={active === id ? "location" : undefined}
+            >
               {label}
-              {active === id && <motion.span className="nav-active-indicator" layoutId="active-nav-indicator" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+              {active === id && (
+                <motion.span
+                  className="nav-active-indicator"
+                  layoutId="active-nav-indicator"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
             </a>
           ))}
-          <motion.a className="nav-cta" href="#contact" onClick={closeMenu} whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
+          <MotionLink
+            className="nav-cta"
+            href="#contact"
+            onClick={closeMenu}
+          >
             Let’s talk <ArrowUpRight size={13} aria-hidden="true" />
-          </motion.a>
+          </MotionLink>
         </div>
       </nav>
     </header>

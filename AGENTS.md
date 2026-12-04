@@ -11,7 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Portfolio project rules
 
 - This is a Next.js App Router project. Keep route files in `src/app`; do not add a Pages Router or a root-level `app` directory.
-- Keep React components in `src/components/{layout,sections,ui,visuals}` using lowercase kebab-case filenames and PascalCase component exports.
+- Keep React components in `src/components/{animations,layout,sections,ui,visuals}` using lowercase kebab-case filenames and PascalCase component exports.
 - Keep editable content in typed `src/data` modules and shared interfaces in `src/types/portfolio.ts`.
 - Preserve the existing design tokens and styles in `src/app/globals.css`; use Tailwind utilities for small layout needs without replacing the established design system.
 - Client components are for browser state, effects, animation, and WebGL. Decorative WebGL must be isolated so it cannot hide or crash the page content.
@@ -24,5 +24,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Keep shared animation components in `src/components/animations`; keep the optional WebGL scene in `src/components/visuals` and lazy-load it behind its error boundary and CSS artwork fallback.
 - Keep all personal contact information in `src/data/contact.ts`; make social-link data reference that module. Do not display LinkedIn until a confirmed URL is supplied.
 - Keep skills and projects empty until the owner provides confirmed entries. Keep internship details configurable without inventing dates or achievements.
+- Keep project artwork optional and referenced from `public` using typed project data. Use `next/image` for page content images.
+- Keep root metadata in `src/app/layout.tsx`, route recovery in `src/app/error.tsx`, and deployment response headers in `next.config.ts`. Do not add a Content Security Policy without validating Next.js inline assets and the external font policy.
 - Maintain the static CSS artwork and visible server-rendered page content so WebGL or JavaScript failures cannot blank the page. Respect reduced-motion settings in CSS and interactive components.
 - Verify desktop, tablet, and mobile layouts in a browser after significant UI changes; check navigation, form feedback, contact links, console errors, and horizontal overflow.

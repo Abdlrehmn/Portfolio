@@ -1,26 +1,40 @@
-/* eslint-disable @next/next/no-page-custom-font -- The App Router root layout shares this stylesheet across routes. */
+﻿/* eslint-disable @next/next/no-page-custom-font -- The shared stylesheet is loaded once from the root layout. */
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { profile } from "@/data";
 import "./globals.css";
 
+const description =
+  "Abdul Rehman Khan is an AI Engineer and Full-Stack Developer from Pakistan, exploring intelligent software and practical AI-powered applications.";
+const socialPreview = "/social-preview.png";
+
 export const metadata: Metadata = {
   ...(profile.siteUrl ? { metadataBase: new URL(profile.siteUrl) } : {}),
-  title: `${profile.name} — ${profile.title}`,
-  description: "Abdul Rehman Khan is an AI Engineer and Full-Stack Developer from Pakistan, exploring intelligent software and practical AI-powered applications.",
+  title: {
+    default: `${profile.name} — ${profile.title}`,
+    template: `%s | ${profile.name}`,
+  },
+  description,
   applicationName: profile.name,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
+  robots: { index: true, follow: true },
   ...(profile.siteUrl ? { alternates: { canonical: profile.siteUrl } } : {}),
   openGraph: {
     type: "website",
+    locale: "en_US",
+    siteName: profile.name,
     title: `${profile.name} — ${profile.title}`,
-    description: "Exploring the intersection of artificial intelligence and software development.",
-    ...(profile.siteUrl ? { images: [{ url: "/social-preview.svg", width: 1200, height: 630, alt: "Abdul Rehman Khan — AI Engineer and Full-Stack Developer" }] } : {}),
+    description,
+    ...(profile.siteUrl
+      ? { url: profile.siteUrl, images: [{ url: socialPreview, width: 1200, height: 630, alt: `${profile.name} — ${profile.title}` }] }
+      : {}),
   },
   twitter: {
     card: profile.siteUrl ? "summary_large_image" : "summary",
     title: `${profile.name} — ${profile.title}`,
-    description: "Exploring the intersection of artificial intelligence and software development.",
-    ...(profile.siteUrl ? { images: ["/social-preview.svg"] } : {}),
+    description,
+    ...(profile.siteUrl ? { images: [socialPreview] } : {}),
   },
   icons: { icon: "/favicon.svg" },
 };
@@ -31,5 +45,17 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />{/* App Router injects this shared font stylesheet for every route. */}<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></head><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
 }

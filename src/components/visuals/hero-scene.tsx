@@ -1,9 +1,9 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useReducedMotion } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 import { Component, type ReactNode } from "react";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 interface CanvasBoundaryState {
@@ -26,9 +26,8 @@ class CanvasBoundary extends Component<{ children: ReactNode }, CanvasBoundarySt
   }
 }
 
-function NeuralOrb() {
+function NeuralOrb({ motionEnabled }: { motionEnabled: boolean }) {
   const group = useRef<THREE.Group>(null);
-  const reducedMotion = useReducedMotion();
   const { points, edges } = useMemo(() => {
     const count = 58;
     const positions = new Float32Array(count * 3);
@@ -57,8 +56,8 @@ function NeuralOrb() {
   }, []);
 
   useFrame((state, delta) => {
-    if (!group.current || reducedMotion) return;
-    group.current.rotation.y += delta * 0.085;
+    if (!group.current || !motionEnabled) return;
+    group.current.rotation.y += Math.min(delta, 1 / 30) * 0.085;
     group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, state.pointer.y * 0.1, 0.025);
     group.current.rotation.z = THREE.MathUtils.lerp(group.current.rotation.z, -state.pointer.x * 0.08, 0.025);
   });
@@ -101,5 +100,32 @@ function NeuralOrb() {
 
 export function HeroScene() {
   const reducedMotion = useReducedMotion();
-  return <div className="hero-scene-layer" aria-hidden="true"><CanvasBoundary><Canvas camera={{ position: [0, 0, 4.5], fov: 42 }} dpr={[1, 1.25]} frameloop={reducedMotion ? "demand" : "always"} gl={{ alpha: true, antialias: true }}><NeuralOrb /></Canvas></CanvasBoundary></div>;
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const isVisible = useInView(sceneRef, { margin: "100px" });
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    const pointerQuery = window.matchMedia("(pointer: coarse)");
+    const updatePointer = () => setIsTouchDevice(pointerQuery.matches);
+    updatePointer();
+    pointerQuery.addEventListener("change", updatePointer);
+    return () => pointerQuery.removeEventListener("change", updatePointer);
+  }, []);
+
+  const motionEnabled = !reducedMotion && !isTouchDevice && isVisible;
+
+  return (
+    <div className="hero-scene-layer" aria-hidden="true" ref={sceneRef}>
+      <CanvasBoundary>
+        <Canvas
+          camera={{ position: [0, 0, 4.5], fov: 42 }}
+          dpr={[1, 1.25]}
+          frameloop={motionEnabled ? "always" : "demand"}
+          gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
+        >
+          <NeuralOrb motionEnabled={motionEnabled} />
+        </Canvas>
+      </CanvasBoundary>
+    </div>
+  );
 }

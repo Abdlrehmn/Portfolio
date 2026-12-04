@@ -1,4 +1,4 @@
 import type { Project } from "@/types/portfolio";
 
-// Add only completed projects. Keep links empty until they are confirmed.
+// Add verified projects only; include the real status and links when available.
 export const projects: Project[] = [];

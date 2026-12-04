@@ -6,33 +6,53 @@ export interface Profile {
   company: string;
   education: string;
   siteUrl: string;
+  cvUrl?: string;
   heroDescription: string;
   aboutLead: string;
   aboutCurrent: string;
-  aboutGoal: string;
+}
+
+export type SkillCategory =
+  | "Programming Languages"
+  | "Frontend Development"
+  | "Backend Development"
+  | "AI & Artificial Intelligence"
+  | "Developer Tools";
+
+export type SkillLearningStatus = "exploring" | "learning" | "practicing";
+
+export interface SkillTechnology {
+  name: string;
+  icon: string;
+  description: string;
+  learningStatus: SkillLearningStatus;
 }
 
 export interface SkillGroup {
-  category: string;
-  items: string[];
+  category: SkillCategory;
+  items: SkillTechnology[];
 }
 
 export interface Project {
-  name: string;
+  title: string;
+  screenshot?: {
+    src: string;
+    alt: string;
+  };
   description: string;
   technologies: string[];
-  category: string;
-  github?: string;
-  demo?: string;
-  symbol?: string;
+  githubUrl?: string;
+  liveDemoUrl?: string;
+  status: "in-progress" | "completed" | "archived";
 }
 
 export interface ExperienceEntry {
-  role: string;
-  company: string;
-  period: string;
-  active: boolean;
-  description: string;
+  position: string;
+  organization: string;
+  dates?: string;
+  responsibilities: string[];
+  technologies: string[];
+  achievements: string[];
 }
 
 export interface ContactDetails {

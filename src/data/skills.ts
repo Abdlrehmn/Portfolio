@@ -5,6 +5,6 @@ export const skills: SkillGroup[] = [
   { category: "Programming Languages", items: [] },
   { category: "Frontend Development", items: [] },
   { category: "Backend Development", items: [] },
-  { category: "Artificial Intelligence", items: [] },
+  { category: "AI & Artificial Intelligence", items: [] },
   { category: "Developer Tools", items: [] },
 ];

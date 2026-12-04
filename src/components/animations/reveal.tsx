@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { HTMLMotionProps } from "framer-motion";
 import type { ReactNode } from "react";
+import { revealTransition, revealVariants } from "@/components/animations/motion-variants";
 
 interface RevealProps extends Omit<HTMLMotionProps<"div">, "children"> {
   children: ReactNode;
@@ -13,10 +14,11 @@ export function Reveal({ children, ...props }: RevealProps) {
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 1, y: 17 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : "hidden"}
+      whileInView={reduceMotion ? undefined : "visible"}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+      variants={revealVariants}
+      transition={revealTransition}
       {...props}
     >
       {children}

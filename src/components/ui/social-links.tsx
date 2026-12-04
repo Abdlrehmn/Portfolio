@@ -1,15 +1,22 @@
 import { ArrowUpRight, BriefcaseBusiness, Code2, MessageCircle } from "lucide-react";
 import { social } from "@/data";
 
-const icons = { GitHub: Code2, LinkedIn: BriefcaseBusiness, WhatsApp: MessageCircle };
+const socialLinks = [
+  { label: "GitHub", href: social.GitHub, Icon: Code2 },
+  { label: "LinkedIn", href: social.LinkedIn, Icon: BriefcaseBusiness },
+  { label: "WhatsApp", href: social.WhatsApp, Icon: MessageCircle },
+].flatMap((link) => (link.href ? [link] : []));
 
 export function SocialLinks() {
-  const links = Object.entries(social).filter(([, href]) => href);
-
-  return <nav className="social-links" aria-label="Social profiles">
-    {links.map(([label, href]) => {
-      const Icon = icons[label as keyof typeof icons];
-      return <a key={label} href={href} target="_blank" rel="noreferrer"><Icon size={14} aria-hidden="true" /><span>{label}</span><ArrowUpRight size={12} aria-hidden="true" /></a>;
-    })}
-  </nav>;
+  return (
+    <nav className="social-links" aria-label="Social profiles">
+      {socialLinks.map(({ label, href, Icon }) => (
+        <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+          <Icon size={14} aria-hidden="true" />
+          <span>{label}</span>
+          <ArrowUpRight size={12} aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+  );
 }
