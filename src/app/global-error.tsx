@@ -21,8 +21,8 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
       <body
         style={{
           margin: 0,
-          background: "#090a0f",
-          color: "#f0eff6",
+          background: "#ebe2cc",
+          color: "#292821",
           fontFamily: "Arial, sans-serif",
         }}
       >
@@ -40,13 +40,13 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
             padding: "32px",
           }}
         >
-          <p style={{ color: "#a59cff", fontFamily: "monospace", letterSpacing: ".12em" }}>
+          <p style={{ color: "#625e53", fontFamily: "monospace", letterSpacing: ".12em" }}>
             APPLICATION ERROR
           </p>
           <h1 id="global-error-title" style={{ margin: 0, fontSize: "clamp(40px, 8vw, 68px)" }}>
             The page could not load.
           </h1>
-          <p style={{ color: "#a5a4b1", lineHeight: 1.7 }}>
+          <p style={{ color: "#625e53", lineHeight: 1.7 }}>
             Try again. If the problem continues, return to the portfolio home page.
           </p>
           <button
@@ -58,15 +58,15 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
               padding: "0 18px",
               border: 0,
               borderRadius: "3px",
-              background: "#c0b9ff",
-              color: "#111018",
+              background: "#292821",
+              color: "#ebe2cc",
               cursor: "pointer",
               fontWeight: 700,
             }}
           >
             Try again
           </button>
-          <a href="/" style={{ color: "#c8c7d2" }}>
+          <a href="/" style={{ color: "#625e53" }}>
             Return to home
           </a>
         </main>

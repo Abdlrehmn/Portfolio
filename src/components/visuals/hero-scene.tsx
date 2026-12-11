@@ -66,33 +66,33 @@ function NeuralOrb({ motionEnabled }: { motionEnabled: boolean }) {
     <group ref={group}>
       <mesh position={[1.45, 0.83, -0.2]} rotation={[0.2, 0.3, 0]}>
         <octahedronGeometry args={[0.18, 0]} />
-        <meshBasicMaterial color="#9ed9e9" wireframe transparent opacity={0.62} />
+        <meshBasicMaterial color="#b7b09e" wireframe transparent opacity={0.72} />
       </mesh>
       <mesh position={[-1.48, -0.92, 0.15]} rotation={[0.4, 0.1, 0]}>
         <dodecahedronGeometry args={[0.14, 0]} />
-        <meshBasicMaterial color="#a59cff" wireframe transparent opacity={0.72} />
+        <meshBasicMaterial color="#ded6c1" wireframe transparent opacity={0.78} />
       </mesh>
       <mesh>
         <icosahedronGeometry args={[1.04, 2]} />
-        <meshBasicMaterial color="#8279d5" wireframe transparent opacity={0.17} />
+        <meshBasicMaterial color="#cfc6b1" wireframe transparent opacity={0.3} />
       </mesh>
       <mesh>
         <sphereGeometry args={[0.81, 32, 32]} />
-        <meshBasicMaterial color="#171627" transparent opacity={0.64} />
+        <meshBasicMaterial color="#34332d" transparent opacity={0.78} />
       </mesh>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color="#a59cff" transparent opacity={0.28} />
+        <lineBasicMaterial color="#b7b09e" transparent opacity={0.42} />
       </lineSegments>
       <points geometry={points}>
-        <pointsMaterial color="#a59cff" size={0.035} sizeAttenuation transparent opacity={0.85} />
+        <pointsMaterial color="#ded6c1" size={0.035} sizeAttenuation transparent opacity={0.92} />
       </points>
       <mesh position={[-0.2, 0.25, 1.06]}>
         <sphereGeometry args={[0.027, 8, 8]} />
-        <meshBasicMaterial color="#9ed9e9" />
+        <meshBasicMaterial color="#ebe2cc" />
       </mesh>
       <mesh position={[0.68, -0.42, 0.93]}>
         <sphereGeometry args={[0.019, 8, 8]} />
-        <meshBasicMaterial color="#9ed9e9" />
+        <meshBasicMaterial color="#ebe2cc" />
       </mesh>
     </group>
   );
