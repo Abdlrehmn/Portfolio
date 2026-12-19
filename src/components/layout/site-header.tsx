@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "@/data";
 import { MotionLink } from "@/components/ui/motion-link";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const links = [
   ["Home", "home"],
@@ -105,6 +106,7 @@ export function SiteHeader() {
               )}
             </a>
           ))}
+          <ThemeToggle />
           <MotionLink
             className="nav-cta"
             href="#contact"

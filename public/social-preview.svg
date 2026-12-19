@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#f3ede0" />
-      <stop offset="1" stop-color="#ebe2cc" />
+      <stop stop-color="#e2e8d9" />
+      <stop offset="1" stop-color="#f3f4ec" />
     </linearGradient>
     <radialGradient id="glow">
-      <stop stop-color="#b7b09e" stop-opacity=".36" />
-      <stop offset="1" stop-color="#ebe2cc" stop-opacity="0" />
+      <stop stop-color="#879b83" stop-opacity=".3" />
+      <stop offset="1" stop-color="#f3f4ec" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#paper)" />
   <circle cx="940" cy="315" r="330" fill="url(#glow)" />
-  <circle cx="940" cy="315" r="160" fill="none" stroke="#b7b09e" stroke-opacity=".7" />
-  <circle cx="940" cy="315" r="120" fill="none" stroke="#cfc6b1" stroke-opacity=".85" />
-  <text x="100" y="214" fill="#625e53" font-family="monospace" font-size="18" letter-spacing="4">AI ENGINEER / FULL-STACK DEVELOPER</text>
-  <text x="94" y="314" fill="#292821" font-family="Arial, sans-serif" font-size="68" font-weight="700">Abdul Rehman Khan</text>
-  <text x="100" y="380" fill="#625e53" font-family="Arial, sans-serif" font-size="28">Building intelligent digital experiences.</text>
-  <text x="100" y="516" fill="#625e53" font-family="monospace" font-size="15" letter-spacing="3">PAKISTAN / LEARNING / BUILDING / GROWING</text>
+  <circle cx="940" cy="315" r="160" fill="none" stroke="#879b83" stroke-opacity=".7" />
+  <circle cx="940" cy="315" r="120" fill="none" stroke="#344638" stroke-opacity=".55" />
+  <text x="100" y="214" fill="#344638" font-family="monospace" font-size="18" letter-spacing="4">AI ENGINEER / FULL-STACK DEVELOPER</text>
+  <text x="94" y="314" fill="#252d27" font-family="Arial, sans-serif" font-size="68" font-weight="700">Abdul Rehman Khan</text>
+  <text x="100" y="380" fill="#626c62" font-family="Arial, sans-serif" font-size="28">Building intelligent digital experiences.</text>
+  <text x="100" y="516" fill="#626c62" font-family="monospace" font-size="15" letter-spacing="3">PAKISTAN / LEARNING / BUILDING / GROWING</text>
 </svg>

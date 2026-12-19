@@ -5,6 +5,7 @@ export const experience: ExperienceEntry[] = [
   {
     position: profile.role,
     organization: profile.company,
+    active: true,
     responsibilities: [],
     technologies: [],
     achievements: [],

@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 
 interface RouteErrorProps {
@@ -20,9 +21,9 @@ export default function RouteError({ error, retry }: RouteErrorProps) {
       <button className="button button-primary" onClick={retry} type="button">
         Try again
       </button>
-      <a className="button button-quiet" href="/">
+      <Link className="button button-quiet" href="/">
         Return to home
-      </a>
+      </Link>
     </main>
   );
 }

@@ -10,6 +10,14 @@ interface CanvasBoundaryState {
   hasError: boolean;
 }
 
+interface ScenePalette {
+  forest: string;
+  naturalSage: string;
+  mutedSage: string;
+  softSage: string;
+  sageIvory: string;
+}
+
 class CanvasBoundary extends Component<{ children: ReactNode }, CanvasBoundaryState> {
   state: CanvasBoundaryState = { hasError: false };
 
@@ -26,7 +34,7 @@ class CanvasBoundary extends Component<{ children: ReactNode }, CanvasBoundarySt
   }
 }
 
-function NeuralOrb({ motionEnabled }: { motionEnabled: boolean }) {
+function NeuralOrb({ motionEnabled, palette }: { motionEnabled: boolean; palette: ScenePalette }) {
   const group = useRef<THREE.Group>(null);
   const { points, edges } = useMemo(() => {
     const count = 58;
@@ -64,35 +72,47 @@ function NeuralOrb({ motionEnabled }: { motionEnabled: boolean }) {
 
   return (
     <group ref={group}>
+      <ambientLight intensity={0.55} />
+      <directionalLight color={palette.sageIvory} intensity={2.1} position={[-2.5, 3, 4]} />
+      <pointLight color={palette.naturalSage} intensity={1.8} distance={5} position={[2.7, 1.4, 2.2]} />
+      <pointLight color={palette.mutedSage} intensity={0.9} distance={4} position={[-2, -2, 1]} />
       <mesh position={[1.45, 0.83, -0.2]} rotation={[0.2, 0.3, 0]}>
         <octahedronGeometry args={[0.18, 0]} />
-        <meshBasicMaterial color="#b7b09e" wireframe transparent opacity={0.72} />
+        <meshBasicMaterial color={palette.naturalSage} wireframe transparent opacity={0.78} />
       </mesh>
       <mesh position={[-1.48, -0.92, 0.15]} rotation={[0.4, 0.1, 0]}>
         <dodecahedronGeometry args={[0.14, 0]} />
-        <meshBasicMaterial color="#ded6c1" wireframe transparent opacity={0.78} />
+        <meshBasicMaterial color={palette.mutedSage} wireframe transparent opacity={0.86} />
       </mesh>
       <mesh>
         <icosahedronGeometry args={[1.04, 2]} />
-        <meshBasicMaterial color="#cfc6b1" wireframe transparent opacity={0.3} />
+        <meshBasicMaterial color={palette.forest} wireframe transparent opacity={0.48} />
       </mesh>
       <mesh>
         <sphereGeometry args={[0.81, 32, 32]} />
-        <meshBasicMaterial color="#34332d" transparent opacity={0.78} />
+        <meshPhysicalMaterial
+          color={palette.forest}
+          transparent
+          opacity={0.78}
+          roughness={0.28}
+          metalness={0.16}
+          clearcoat={0.85}
+          clearcoatRoughness={0.2}
+        />
       </mesh>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color="#b7b09e" transparent opacity={0.42} />
+        <lineBasicMaterial color={palette.naturalSage} transparent opacity={0.65} />
       </lineSegments>
       <points geometry={points}>
-        <pointsMaterial color="#ded6c1" size={0.035} sizeAttenuation transparent opacity={0.92} />
+        <pointsMaterial color={palette.softSage} size={0.035} sizeAttenuation transparent opacity={0.95} />
       </points>
       <mesh position={[-0.2, 0.25, 1.06]}>
         <sphereGeometry args={[0.027, 8, 8]} />
-        <meshBasicMaterial color="#ebe2cc" />
+        <meshBasicMaterial color={palette.sageIvory} />
       </mesh>
       <mesh position={[0.68, -0.42, 0.93]}>
         <sphereGeometry args={[0.019, 8, 8]} />
-        <meshBasicMaterial color="#ebe2cc" />
+        <meshBasicMaterial color={palette.sageIvory} />
       </mesh>
     </group>
   );
@@ -103,29 +123,48 @@ export function HeroScene() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const isVisible = useInView(sceneRef, { margin: "100px" });
   const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [palette, setPalette] = useState<ScenePalette | null>(null);
 
   useEffect(() => {
     const pointerQuery = window.matchMedia("(pointer: coarse)");
     const updatePointer = () => setIsTouchDevice(pointerQuery.matches);
     updatePointer();
     pointerQuery.addEventListener("change", updatePointer);
-    return () => pointerQuery.removeEventListener("change", updatePointer);
+    const updatePalette = () => {
+      const styles = window.getComputedStyle(document.documentElement);
+      setPalette({
+        forest: styles.getPropertyValue("--scene-core").trim(),
+        naturalSage: styles.getPropertyValue("--scene-wire").trim(),
+        mutedSage: styles.getPropertyValue("--scene-secondary").trim(),
+        softSage: styles.getPropertyValue("--scene-points").trim(),
+        sageIvory: styles.getPropertyValue("--scene-highlight").trim(),
+      });
+    };
+    updatePalette();
+    const themeObserver = new MutationObserver(updatePalette);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => {
+      pointerQuery.removeEventListener("change", updatePointer);
+      themeObserver.disconnect();
+    };
   }, []);
 
   const motionEnabled = !reducedMotion && !isTouchDevice && isVisible;
 
   return (
     <div className="hero-scene-layer" aria-hidden="true" ref={sceneRef}>
-      <CanvasBoundary>
-        <Canvas
-          camera={{ position: [0, 0, 4.5], fov: 42 }}
-          dpr={[1, 1.25]}
-          frameloop={motionEnabled ? "always" : "demand"}
-          gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
-        >
-          <NeuralOrb motionEnabled={motionEnabled} />
-        </Canvas>
-      </CanvasBoundary>
+      {palette && (
+        <CanvasBoundary>
+          <Canvas
+            camera={{ position: [0, 0, 4.5], fov: 42 }}
+            dpr={[1, 1.25]}
+            frameloop={motionEnabled ? "always" : "demand"}
+            gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
+          >
+            <NeuralOrb motionEnabled={motionEnabled} palette={palette} />
+          </Canvas>
+        </CanvasBoundary>
+      )}
     </div>
   );
 }

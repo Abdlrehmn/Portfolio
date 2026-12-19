@@ -47,7 +47,7 @@ export function ExperienceSection() {
                   </div>
                 )}
               </div>
-              <span className="timeline-status">DETAILS TO BE CONFIRMED</span>
+              <span className="timeline-status">{item.active ? "CURRENT" : ""}</span>
             </StaggerItem>
           ))}
         </StaggerContainer>

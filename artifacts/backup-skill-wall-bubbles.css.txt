@@ -1,0 +1,119 @@
+/* Animated logo wall, styled with the Sage & Forest design tokens. */
+.skills.section { overflow-x: clip; }
+.skills-intro { max-width: 44rem; margin: 0 auto; text-align: center; }
+.skills-intro h2 { margin-inline: auto; }
+.skills-intro .eyebrow { justify-content: center; }
+.skills-intro-note { max-width: 34rem; margin: 1.1rem auto 0; color: var(--muted-foreground); line-height: 1.65; }
+
+.logo-wall {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: 34px 12px;
+  overflow: hidden;
+}
+
+.logo-row {
+  width: 100%;
+  overflow: visible;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  touch-action: pan-y;
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: logo-loop var(--loop-duration, 74s) linear infinite;
+  will-change: transform;
+}
+
+.logo-row[data-direction="right"] .logo-track { animation-direction: reverse; }
+.logo-row:hover .logo-track, .logo-row:focus-within .logo-track, .logo-row:active .logo-track { animation-play-state: paused; }
+
+.logo-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+  margin: 0;
+  padding: 0 clamp(16px, 2vw, 30px) 0 0;
+  list-style: none;
+}
+
+.logo-bubble {
+  position: relative;
+  display: grid;
+  width: clamp(92px, 8.2vw, 116px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 23%, color-mix(in srgb, var(--surface-elevated) 76%, white 24%), color-mix(in srgb, var(--surface-secondary) 92%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 26%, transparent), 0 8px 22px color-mix(in srgb, var(--shadow-color) 8%, transparent);
+  cursor: default;
+  outline: none;
+  transition: transform 260ms cubic-bezier(.2,.8,.2,1), border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.logo-bubble:hover, .logo-bubble:focus-visible {
+  z-index: 2;
+  transform: translateY(-4px) scale(1.045);
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--border));
+  background: radial-gradient(circle at 34% 23%, color-mix(in srgb, var(--surface-elevated) 94%, white 6%), var(--surface-secondary));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 36%, transparent), 0 12px 25px color-mix(in srgb, var(--shadow-color) 15%, transparent);
+}
+
+.logo-bubble:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.logo-bubble-mark { display: block; width: 45px; height: 45px; overflow: visible; }
+.logo-bubble[data-dark="true"] .logo-bubble-mark { padding: 5px; border-radius: 50%; background: var(--color-elevated); }
+
+.logo-bubble::after {
+  position: absolute;
+  z-index: 3;
+  top: -29px;
+  left: 50%;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--foreground);
+  background: var(--surface-elevated);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--shadow-color) 12%, transparent);
+  content: attr(data-name);
+  font: 9px var(--mono);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -3px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  white-space: nowrap;
+}
+
+.logo-bubble:hover::after, .logo-bubble:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+
+@keyframes logo-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (max-width: 900px) {
+  .logo-bubble { width: 92px; }
+  .logo-group { gap: 16px; padding-right: 16px; }
+}
+
+@media (max-width: 650px) {
+  .logo-wall { gap: 0; padding-block: 30px 8px; }
+  .logo-bubble { width: 78px; }
+  .logo-bubble-mark { width: 36px; height: 36px; }
+  .logo-group { gap: 13px; padding-right: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-wall { -webkit-mask-image: none; mask-image: none; }
+  .logo-track { width: 100%; animation: none; flex-wrap: wrap; justify-content: center; }
+  .logo-group { flex-wrap: wrap; justify-content: center; padding: 0; }
+  .logo-group[aria-hidden="true"] { display: none; }
+  .logo-bubble, .logo-bubble::after { transition: none; }
+  .logo-bubble:hover, .logo-bubble:focus-visible { transform: none; }
+}

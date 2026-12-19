@@ -1,0 +1,347 @@
+/* Interactive 3D technology bubbles (Skills section + hero strip). Built on the Sage & Forest tokens in globals.css. */
+
+.skills.section {
+  overflow-x: clip;
+}
+
+.section-heading.skills-intro {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.skills-intro .eyebrow {
+  justify-content: center;
+}
+
+.skills-intro-note {
+  margin: 1.4rem auto 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* ---------- Bubble system ---------- */
+.bubbles {
+  --b: 76px; /* bubble diameter */
+  --l: 32px; /* logo size */
+  --gap: 24px;
+  --bubble-ink: #252d27;
+  --orb-base: color-mix(in srgb, var(--surface-elevated) 88%, white);
+  --orb-edge: color-mix(in srgb, var(--surface-secondary) 92%, var(--accent));
+  --orb-border: color-mix(in srgb, var(--accent) 34%, var(--border));
+  --orb-gloss: rgba(255, 255, 255, 0.9);
+  --orb-shade: rgba(52, 70, 56, 0.34);
+  --orb-drop: rgba(52, 70, 56, 0.38);
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:root[data-theme="dark"] .bubbles {
+  --bubble-ink: #e8ece4;
+  --orb-base: color-mix(in srgb, var(--surface-elevated) 82%, #8fa58a);
+  --orb-edge: color-mix(in srgb, var(--surface-secondary) 88%, black);
+  --orb-border: color-mix(in srgb, var(--accent) 40%, var(--border));
+  --orb-gloss: rgba(255, 255, 255, 0.24);
+  --orb-shade: rgba(0, 0, 0, 0.5);
+  --orb-drop: rgba(0, 0, 0, 0.55);
+}
+
+.bubbles[data-variant="wall"] {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.bubbles[data-variant="strip"] {
+  --b: 56px;
+  --l: 24px;
+  --gap: 18px;
+  gap: 0;
+}
+
+@media (max-width: 1024px) {
+  .bubbles[data-variant="wall"] {
+    --b: 66px;
+    --l: 28px;
+    --gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bubbles[data-variant="wall"] {
+    --b: 58px;
+    --l: 24px;
+    --gap: 16px;
+  }
+
+  .bubbles[data-variant="strip"] {
+    --b: 48px;
+    --l: 20px;
+    --gap: 14px;
+  }
+}
+
+.bubble-row {
+  overflow: hidden;
+  /* room above for the lift and below for the revealed name */
+  padding: 16px 0 38px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.bubbles[data-variant="strip"] .bubble-row {
+  padding: 14px 0 32px;
+}
+
+.bubble-track {
+  display: flex;
+  width: max-content;
+  animation: bubble-marquee var(--dur, 80s) linear infinite;
+  will-change: transform;
+}
+
+.bubble-row[data-reverse] .bubble-track {
+  animation-direction: reverse;
+}
+
+/* trailing padding equals the gap, so two copies shifted by -50% loop with no seam */
+.bubble-group {
+  display: flex;
+  gap: var(--gap);
+  padding: 0 var(--gap) 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+@keyframes bubble-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* pause: selection, keyboard focus, hover (real pointers only), off-screen, background tab */
+.bubble-row[data-paused] .bubble-track,
+.bubble-row:has(.bubble-btn:focus-visible) .bubble-track,
+.bubbles[data-offscreen] .bubble-track,
+.bubbles[data-hidden] .bubble-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .bubble-row:hover .bubble-track {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------- Bubble ---------- */
+.bubble-item {
+  flex: none;
+  width: var(--b);
+  height: var(--b);
+  animation: bubble-float 5.4s ease-in-out infinite;
+}
+
+.bubble-item:nth-child(3n + 2) {
+  animation-duration: 6.3s;
+  animation-delay: -1.7s;
+}
+
+.bubble-item:nth-child(3n) {
+  animation-duration: 4.8s;
+  animation-delay: -3.1s;
+}
+
+.bubble-item:nth-child(5n + 4) {
+  animation-duration: 7s;
+  animation-delay: -4.4s;
+}
+
+@keyframes bubble-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.bubble-btn {
+  --lift: 0px;
+  --s: 1;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: perspective(380px) translateY(var(--lift)) scale(var(--s)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bubble-orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--orb-border);
+  /* sphere: specular highlight, soft body gradient, rim shade */
+  background:
+    radial-gradient(circle at 30% 22%, var(--orb-gloss) 0%, transparent 36%),
+    radial-gradient(circle at 50% 42%, var(--orb-base) 0%, var(--orb-edge) 100%);
+  box-shadow:
+    inset 0 -9px 14px -7px var(--orb-shade),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    0 12px 18px -12px var(--orb-drop);
+  transition:
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    filter 0.22s ease;
+}
+
+.bubble-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--l);
+  height: var(--l);
+  margin: calc(var(--l) / -2) 0 0 calc(var(--l) / -2);
+  transform: translateZ(10px);
+  filter: drop-shadow(0 2px 2px rgba(20, 30, 24, 0.22));
+  pointer-events: none;
+}
+
+.bubble-btn[data-pale] .bubble-logo {
+  filter: drop-shadow(0 0 0.6px rgba(30, 40, 33, 0.7)) drop-shadow(0 2px 2px rgba(20, 30, 24, 0.2));
+}
+
+:root[data-theme="dark"] .bubble-btn[data-pale] .bubble-logo {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+@media (hover: hover) {
+  .bubble-btn:hover {
+    --lift: -4px;
+    --s: 1.07;
+  }
+
+  .bubble-btn:hover .bubble-orb {
+    filter: brightness(1.06);
+    border-color: color-mix(in srgb, var(--accent) 75%, var(--border));
+  }
+}
+
+.bubble-btn:active {
+  --s: 0.94;
+}
+
+.bubble-btn[data-selected] {
+  --lift: -3px;
+  --s: 1.1;
+}
+
+.bubble-btn[data-selected] .bubble-orb {
+  filter: brightness(1.08);
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 -9px 14px -7px var(--orb-shade),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    0 0 0 3px color-mix(in srgb, var(--accent) 38%, transparent),
+    0 14px 22px -12px var(--orb-drop);
+}
+
+.bubble-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+/* ---------- Revealed name ---------- */
+.bubble-label {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  padding: 4px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-elevated) 94%, transparent);
+  box-shadow: 0 8px 16px -10px var(--orb-drop);
+  color: var(--foreground);
+  font-family: var(--font-sans, inherit);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(calc(-50% + var(--shift, 0px)), 6px, 0);
+  transition:
+    opacity 0.2s ease,
+    transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bubble-btn[data-selected] .bubble-label {
+  opacity: 1;
+  transform: translate3d(calc(-50% + var(--shift, 0px)), 0, 0);
+}
+
+/* ---------- Hero strip ---------- */
+.tech-strip {
+  position: relative;
+  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-secondary) 38%, transparent);
+  overflow-x: clip;
+}
+
+.tech-strip .bubble-label {
+  font-size: 10px;
+  padding: 3px 9px;
+}
+
+/* ---------- Reduced motion: still, wrapped grid, no tilt ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bubble-track,
+  .bubble-item {
+    animation: none !important;
+  }
+
+  .bubble-row {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  .bubble-track {
+    width: 100%;
+    will-change: auto;
+  }
+
+  .bubble-group {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+    row-gap: 40px;
+  }
+
+  .bubble-group[aria-hidden="true"]:last-child {
+    display: none;
+  }
+
+  .bubble-btn {
+    transform: none !important;
+    transition: none;
+  }
+
+  .bubble-label {
+    transition: opacity 0.1s;
+    transform: translate3d(-50%, 0, 0) !important;
+  }
+}

@@ -5,6 +5,14 @@ import { StaggerContainer, StaggerItem } from "@/components/animations/stagger-c
 import { HeroVisual } from "@/components/visuals/hero-visual";
 import { MotionLink } from "@/components/ui/motion-link";
 import { Code2, Download } from "lucide-react";
+import { Typewriter } from "@/components/animations/typewriter";
+
+const heroPhrases = [
+  "Full-stack web developer",
+  "AI engineer in the making",
+  "React & Next.js builder",
+  "LLM & automation explorer",
+] as const;
 
 export function HeroSection() {
   const [firstName, ...restOfName] = profile.name.split(" ");
@@ -30,6 +38,11 @@ export function HeroSection() {
           <p className="hero-role">
             <span className="role-line" aria-hidden="true" />
             {profile.title}
+          </p>
+        </StaggerItem>
+        <StaggerItem>
+          <p className="hero-typed">
+            <Typewriter phrases={heroPhrases} />
           </p>
         </StaggerItem>
         <StaggerItem>

@@ -1,0 +1,81 @@
+import type { CSSProperties } from "react";
+import { skills } from "@/data";
+import { verifiedSkillLogos, type SkillLogo } from "@/data/skill-logos";
+
+const ROW_COUNT = 3;
+const MIN_TILES_PER_GROUP = 14;
+const rowSpeeds = [70, 82, 76]; // seconds per loop; slower = calmer
+
+// Only logos whose skill is listed in src/data/skills.ts are shown.
+const listedSkills = new Set(skills.flatMap((group) => group.items.map((item) => item.name)));
+const visibleLogos = verifiedSkillLogos.filter((logo) => listedSkills.has(logo.skill));
+
+function splitIntoRows(logos: SkillLogo[], rowCount: number): SkillLogo[][] {
+  const size = Math.ceil(logos.length / rowCount);
+  return Array.from({ length: rowCount }, (_, row) => logos.slice(row * size, (row + 1) * size)).filter(
+    (row) => row.length > 0,
+  );
+}
+
+function LogoTile({ logo, primary }: { logo: SkillLogo; primary: boolean }) {
+  const ink = logo.dark ? "#111111" : logo.hex;
+
+  return (
+    <li
+      className="logo-bubble"
+      data-name={logo.name}
+      data-dark={logo.dark}
+      title={primary ? logo.name : undefined}
+      tabIndex={primary ? 0 : undefined}
+      aria-label={primary ? logo.name : undefined}
+      aria-hidden={primary ? undefined : true}
+    >
+      <svg className="logo-bubble-mark" viewBox="0 0 24 24" fill={ink} role="presentation" focusable="false">
+        <path d={logo.path} />
+      </svg>
+    </li>
+  );
+}
+
+function LogoGroup({ logos, duplicate }: { logos: SkillLogo[]; duplicate: boolean }) {
+  const repeats = Math.max(1, Math.ceil(MIN_TILES_PER_GROUP / logos.length));
+
+  return (
+    <ul
+      className="logo-group"
+      // The second copy exists only to make the loop seamless: hide it from assistive tech and the tab order.
+      aria-hidden={duplicate ? true : undefined}
+      inert={duplicate ? true : undefined}
+    >
+      {Array.from({ length: repeats }, (_, repeat) =>
+        logos.map((logo) => (
+          <LogoTile key={`${repeat}-${logo.name}`} logo={logo} primary={!duplicate && repeat === 0} />
+        )),
+      )}
+    </ul>
+  );
+}
+
+export function SkillLogoWall() {
+  const rows = splitIntoRows(visibleLogos, ROW_COUNT);
+
+  if (rows.length === 0) return null;
+
+  return (
+    <div className="logo-wall" role="group" aria-label="Technologies I work with">
+      {rows.map((logos, index) => (
+        <div
+          className="logo-row"
+          data-direction={index % 2 === 0 ? "left" : "right"}
+          style={{ "--loop-duration": `${rowSpeeds[index % rowSpeeds.length]}s` } as CSSProperties}
+          key={logos[0].name}
+        >
+          <div className="logo-track">
+            <LogoGroup logos={logos} duplicate={false} />
+            <LogoGroup logos={logos} duplicate />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

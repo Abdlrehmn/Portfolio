@@ -1,10 +1,12 @@
 ﻿import { profile } from "@/data";
 import { CurrentYear } from "@/components/layout/current-year";
+import { Reveal } from "@/components/animations/reveal";
 import { SocialLinks } from "@/components/ui/social-links";
 
 export function SiteFooter() {
   return (
     <footer className="footer">
+      <Reveal>
       <div className="shell footer-main">
         <a className="brand" href="#home" aria-label="Back to the home section">
           <span className="brand-mark">
@@ -15,8 +17,6 @@ export function SiteFooter() {
 
         <p>
           {profile.title}
-          <br />
-          <span>Designed and developed with curiosity and care.</span>
         </p>
 
         <nav className="footer-links" aria-label="Footer navigation">
@@ -31,8 +31,8 @@ export function SiteFooter() {
       <div className="shell footer-bottom">
         <span>© <CurrentYear /> {profile.name.toUpperCase()}</span>
         <a href="#top">BACK TO TOP ↑</a>
-        <span>MADE WITH CURIOSITY <i>✳</i></span>
       </div>
+      </Reveal>
     </footer>
   );
 }

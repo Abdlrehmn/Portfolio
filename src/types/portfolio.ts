@@ -50,6 +50,8 @@ export interface ExperienceEntry {
   position: string;
   organization: string;
   dates?: string;
+  /** Set to true only while this is a current position. */
+  active?: boolean;
   responsibilities: string[];
   technologies: string[];
   achievements: string[];

@@ -40,10 +40,6 @@ export function AboutSection() {
                 <strong>Early career</strong>
               </div>
               <div>
-                <span>EDUCATION</span>
-                <strong>{profile.education}</strong>
-              </div>
-              <div>
                 <span>FOCUS</span>
                 <strong>AI + Software</strong>
               </div>

@@ -1,8 +1,11 @@
 ﻿/* eslint-disable @next/next/no-page-custom-font -- The shared stylesheet is loaded once from the root layout. */
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { profile } from "@/data";
 import "./globals.css";
+import "./enhancements.css";
+import "./technology-bubbles.css";
 
 const description =
   "Abdul Rehman Khan is an AI Engineer and Full-Stack Developer from Pakistan, exploring intelligent software and practical AI-powered applications.";
@@ -36,18 +39,31 @@ export const metadata: Metadata = {
     description,
     ...(profile.siteUrl ? { images: [socialPreview] } : {}),
   },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/favicon.svg", apple: "/icon-192.png" },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Abdul Rehman Khan",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ebe2cc",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e3fdfd" },
+    { media: "(prefers-color-scheme: dark)", color: "#17251f" },
+  ],
+  colorScheme: "light dark",
 };
+
+const themeInitialization = `(()=>{try{const saved=localStorage.getItem("portfolio-theme");const systemPrefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:systemPrefersDark?"dark":"light"}catch{document.documentElement.dataset.theme="light"}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <Script id="theme-initialization" strategy="beforeInteractive">
+          {themeInitialization}
+        </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

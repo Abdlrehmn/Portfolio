@@ -1,56 +1,34 @@
-﻿import { Reveal } from "@/components/animations/reveal";
+import { Reveal } from "@/components/animations/reveal";
 import { StaggerContainer, StaggerItem } from "@/components/animations/stagger-container";
-
-const steps = [
-  [
-    "Strengthen the foundations",
-    "Keep learning programming concepts and the principles behind good software.",
-    "IN PROGRESS",
-  ],
-  [
-    "Explore artificial intelligence",
-    "Understand how AI systems work and find practical ways to put them to use.",
-    "EXPLORING",
-  ],
-  [
-    "Learn through experience",
-    "Grow through hands-on work and the everyday challenge of solving problems.",
-    "UNDERWAY",
-  ],
-  [
-    "Build useful things",
-    "Turn ideas into real projects and learn something from every iteration.",
-    "UP NEXT",
-  ],
-] as const;
+import { learningJourney } from "@/data";
 
 export function JourneySection() {
   return (
     <section className="journey section" id="journey" aria-labelledby="journey-title">
       <div className="shell journey-inner">
         <Reveal className="journey-heading">
-          <p className="eyebrow">06 — THE JOURNEY</p>
+          <p className="eyebrow">06 - EDUCATION &amp; GROWTH</p>
           <h2 id="journey-title">
-            Progress over
+            Learning by
             <br />
-            <span className="muted-heading">perfection.</span>
+            <span className="muted-heading">doing.</span>
           </h2>
           <p>
-            There&apos;s no shortcut to becoming a better engineer. Just curiosity, consistency, and the
-            willingness to keep going.
+            A foundation in education, with a continued interest in AI, software engineering, and modern technology.
           </p>
         </Reveal>
 
         <StaggerContainer className="journey-steps">
-          {steps.map(([title, description, state], index) => (
+          {learningJourney.map(({ category, title, description, status }, index) => (
             <StaggerItem className="journey-step" key={title}>
               <span className="journey-index">{String(index + 1).padStart(2, "0")}</span>
               <span className="journey-node" aria-hidden="true" />
               <div>
+                <span className="journey-category">{category}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </div>
-              <span className="journey-state">{state}</span>
+              <span className="journey-state">{status}</span>
             </StaggerItem>
           ))}
         </StaggerContainer>
