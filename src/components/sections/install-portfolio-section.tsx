@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownToLine, Check, Monitor, Smartphone } from "lucide-react";
+import { ArrowDownToLine, Check } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -38,7 +38,7 @@ export function InstallPortfolioSection() {
         : "desktop";
     setPlatform(nextPlatform);
     setInstalled(isStandalone());
-    setShowGuide(nextPlatform === "ios" && !isStandalone());
+    setShowGuide(false);
 
     const captureInstallPrompt = (event: Event) => {
       event.preventDefault();
@@ -104,19 +104,18 @@ export function InstallPortfolioSection() {
       : "In a supported browser, open the menu and choose Install app or Install this site as an app.";
 
   return (
-    <section className="install-section section" aria-labelledby="install-title">
+    <section className="install-section section" id="install" aria-labelledby="install-title">
       <Reveal className="shell">
         <div className="install-card">
-          <div className="install-decoration install-decoration-one" aria-hidden="true" />
-          <div className="install-decoration install-decoration-two" aria-hidden="true" />
-
           <div className="install-copy">
             <p className="eyebrow">A LITTLE MORE PORTABLE</p>
             <h2 id="install-title">Take My Portfolio With You</h2>
             <p className="install-description">
-              Install my portfolio on your device for a convenient, app-like experience.
+              Keep my portfolio just a tap away. Install it on your device for a convenient app-like experience.
             </p>
+          </div>
 
+          <div className="install-actions">
             <motion.button
               className="install-button"
               type="button"
@@ -133,25 +132,10 @@ export function InstallPortfolioSection() {
               {installed ? "Portfolio Installed" : "Install Portfolio"}
             </motion.button>
 
-            <p className="install-platforms">
-              <span><Monitor size={14} aria-hidden="true" /> Desktop</span>
-              <span><Smartphone size={14} aria-hidden="true" /> Mobile &amp; tablet</span>
-            </p>
-
             <div className="install-feedback" id="install-help" aria-live="polite">
               {showGuide && !installed && <p>{instructions}</p>}
               {status && <p>{status}</p>}
             </div>
-          </div>
-
-          <div className="install-art" aria-hidden="true">
-            <div className="install-orbit install-orbit-one" />
-            <div className="install-orbit install-orbit-two" />
-            <div className="install-app-icon">
-              <span>AK<span>.</span></span>
-              <i />
-            </div>
-            <span className="install-art-label">YOUR PORTFOLIO, READY</span>
           </div>
         </div>
       </Reveal>

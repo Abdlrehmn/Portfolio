@@ -27,7 +27,6 @@
   --b: 76px; /* bubble diameter */
   --l: 32px; /* logo size */
   --gap: 24px;
-  --bubble-ink: #252d27;
   --orb-base: color-mix(in srgb, var(--surface-elevated) 88%, white);
   --orb-edge: color-mix(in srgb, var(--surface-secondary) 92%, var(--accent));
   --orb-border: color-mix(in srgb, var(--accent) 34%, var(--border));
@@ -41,7 +40,6 @@
 }
 
 :root[data-theme="dark"] .bubbles {
-  --bubble-ink: #e8ece4;
   --orb-base: color-mix(in srgb, var(--surface-elevated) 82%, #8fa58a);
   --orb-edge: color-mix(in srgb, var(--surface-secondary) 88%, black);
   --orb-border: color-mix(in srgb, var(--accent) 40%, var(--border));
@@ -212,18 +210,11 @@
   left: 50%;
   width: var(--l);
   height: var(--l);
+  object-fit: contain;
   margin: calc(var(--l) / -2) 0 0 calc(var(--l) / -2);
   transform: translateZ(10px);
   filter: drop-shadow(0 2px 2px rgba(20, 30, 24, 0.22));
   pointer-events: none;
-}
-
-.bubble-btn[data-pale] .bubble-logo {
-  filter: drop-shadow(0 0 0.6px rgba(30, 40, 33, 0.7)) drop-shadow(0 2px 2px rgba(20, 30, 24, 0.2));
-}
-
-:root[data-theme="dark"] .bubble-btn[data-pale] .bubble-logo {
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
 }
 
 @media (hover: hover) {

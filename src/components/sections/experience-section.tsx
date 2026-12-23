@@ -8,7 +8,7 @@ export function ExperienceSection() {
       <div className="shell">
         <Reveal className="section-heading section-heading-row">
           <div>
-            <p className="eyebrow">03 — ON THE WAY</p>
+            <p className="eyebrow">05 — ON THE WAY</p>
             <h2 id="experience-title">
               Where I&apos;m
               <br />

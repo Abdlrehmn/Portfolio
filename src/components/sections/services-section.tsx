@@ -30,7 +30,7 @@ export function ServicesSection() {
     <section className="interests section" id="interests" aria-labelledby="interests-title">
       <div className="shell">
         <Reveal className="section-heading">
-          <p className="eyebrow">05 — WHAT I&apos;M DRAWN TO</p>
+          <p className="eyebrow">04 — WHAT I&apos;M DRAWN TO</p>
           <h2 id="interests-title">
             Ideas I want
             <br />

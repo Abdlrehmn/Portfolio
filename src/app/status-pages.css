@@ -1,0 +1,228 @@
+/* 404 and error screens. Built only on the theme tokens, so both themes (and any future palette) just work. */
+
+.status-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(20px, 5vw, 48px);
+  overflow: hidden;
+}
+
+.status-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.status-orb {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  background:
+    radial-gradient(circle at 30% 22%, color-mix(in srgb, white 65%, transparent) 0%, transparent 38%),
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--surface-elevated) 90%, white) 0%,
+      color-mix(in srgb, var(--surface-secondary) 88%, var(--accent)) 100%
+    );
+  box-shadow:
+    inset 0 -14px 24px -12px color-mix(in srgb, var(--shadow-color) 40%, transparent),
+    0 24px 40px -28px color-mix(in srgb, var(--shadow-color) 55%, transparent);
+  opacity: 0.75;
+  animation: status-float 9s ease-in-out infinite;
+}
+
+.status-orb-1 {
+  width: clamp(90px, 14vw, 170px);
+  aspect-ratio: 1;
+  top: 9%;
+  left: 8%;
+}
+
+.status-orb-2 {
+  width: clamp(48px, 7vw, 84px);
+  aspect-ratio: 1;
+  top: 20%;
+  right: 12%;
+  animation-delay: -3s;
+  animation-duration: 7s;
+}
+
+.status-orb-3 {
+  width: clamp(120px, 20vw, 250px);
+  aspect-ratio: 1;
+  bottom: -6%;
+  right: 5%;
+  animation-delay: -5s;
+  animation-duration: 11s;
+  opacity: 0.5;
+}
+
+.status-orb-4 {
+  width: clamp(36px, 5vw, 60px);
+  aspect-ratio: 1;
+  bottom: 18%;
+  left: 14%;
+  animation-delay: -1.5s;
+  animation-duration: 6s;
+}
+
+@keyframes status-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0);
+  }
+}
+
+.status-card {
+  width: min(100%, 620px);
+  padding: clamp(28px, 6vw, 52px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--surface-elevated) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 34px 60px -40px color-mix(in srgb, var(--shadow-color) 60%, transparent);
+  animation: status-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes status-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+}
+
+.status-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(22px, 5vw, 36px);
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.status-code {
+  margin: 0 0 6px;
+  font-size: clamp(84px, 21vw, 156px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+  background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--foreground)), var(--accent));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent);
+  animation: status-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes status-shimmer {
+  50% {
+    background-position: 100% 0;
+  }
+}
+
+.status-card h1 {
+  margin: 10px 0 0;
+  font-size: clamp(26px, 5vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.status-description {
+  max-width: 34rem;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.status-terminal {
+  margin: 24px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-secondary) 70%, transparent);
+  color: var(--muted);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.status-terminal p {
+  margin: 0;
+}
+
+.status-terminal p:last-of-type {
+  display: inline;
+  color: var(--foreground);
+}
+
+.status-caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin: 2px 0 0 4px;
+  background: var(--accent);
+  vertical-align: -2px;
+  animation: status-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes status-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.status-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line, var(--border));
+}
+
+.status-links a {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.status-links a:hover,
+.status-links a:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-orb,
+  .status-card,
+  .status-code,
+  .status-caret {
+    animation: none;
+  }
+}

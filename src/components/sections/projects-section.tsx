@@ -10,7 +10,7 @@ export function ProjectsSection() {
       <div className="shell">
         <Reveal className="section-heading section-heading-row">
           <div>
-            <p className="eyebrow">04 — SELECTED WORK</p>
+            <p className="eyebrow">03 — SELECTED WORK</p>
             <h2 id="projects-title">
               Things I’ve
               <br />

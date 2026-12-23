@@ -7,7 +7,7 @@ export function JourneySection() {
     <section className="journey section" id="journey" aria-labelledby="journey-title">
       <div className="shell journey-inner">
         <Reveal className="journey-heading">
-          <p className="eyebrow">06 - EDUCATION &amp; GROWTH</p>
+          <p className="eyebrow">06 — EDUCATION &amp; GROWTH</p>
           <h2 id="journey-title">
             Learning by
             <br />

@@ -6,6 +6,8 @@ import { profile } from "@/data";
 import "./globals.css";
 import "./enhancements.css";
 import "./technology-bubbles.css";
+import "./status-pages.css";
+import "./process-faq.css";
 
 const description =
   "Abdul Rehman Khan is an AI Engineer and Full-Stack Developer from Pakistan, exploring intelligent software and practical AI-powered applications.";

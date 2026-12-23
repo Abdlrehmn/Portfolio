@@ -259,3 +259,94 @@
 .contact-card .lucide-arrow-up-right {
   transition: transform 0.2s ease-out;
 }
+
+/* ---------- 3D depth (pointer-driven, set by CursorGlow) ---------- */
+.service-card:hover,
+.project-card:hover {
+  transform: perspective(900px) translateY(-6px) rotateX(calc(var(--ny, 0) * -8deg)) rotateY(calc(var(--nx, 0) * 10deg)) !important; /* beats the inline transform Framer Motion leaves on revealed cards */
+  transition-duration: 0.16s;
+}
+
+.portrait-frame {
+  transform: perspective(900px) rotateX(calc(var(--ny, 0) * -9deg)) rotateY(calc(var(--nx, 0) * 11deg));
+  transition: transform 0.25s ease-out;
+}
+
+.portrait-initials {
+  translate: calc(var(--nx, 0) * 16px) calc(var(--ny, 0) * 16px);
+  transition: translate 0.25s ease-out;
+}
+
+.portrait-corner {
+  translate: calc(var(--nx, 0) * -8px) calc(var(--ny, 0) * -8px);
+  transition: translate 0.25s ease-out;
+}
+
+/* hero artwork: tilts toward the pointer, inner layers shift at different depths */
+.hero-art {
+  transform: perspective(1100px) rotateX(calc(var(--hy, 0) * -7deg)) rotateY(calc(var(--hx, 0) * 8deg));
+  transition: transform 0.3s ease-out;
+}
+
+.hero-art .art-orbit {
+  translate: calc(var(--hx, 0) * -16px) calc(var(--hy, 0) * -16px);
+  transition: translate 0.3s ease-out;
+}
+
+.hero-art .art-core {
+  translate: calc(var(--hx, 0) * 20px) calc(var(--hy, 0) * 20px);
+  transition: translate 0.3s ease-out;
+}
+
+.hero-art .art-label,
+.hero-art .art-cross {
+  translate: calc(var(--hx, 0) * 10px) calc(var(--hy, 0) * 10px);
+  transition: translate 0.3s ease-out;
+}
+
+/* magnetic buttons */
+.button,
+.hero-github-shortcut {
+  translate: calc(var(--bx, 0) * 12px) calc(var(--by, 0) * 9px);
+  transition:
+    translate 0.25s ease-out,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* timeline spines draw themselves as they scroll into view (browsers without scroll timelines show them fully) */
+@keyframes spine-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .timeline::before,
+  .journey-steps::before {
+    transform-origin: 50% 0;
+    animation: spine-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 55%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card:hover,
+  .project-card:hover,
+  .portrait-frame,
+  .hero-art {
+    transform: none !important;
+  }
+
+  .timeline::before,
+  .journey-steps::before {
+    animation: none;
+  }
+}
+
+/* 3D reveals can scale an element a few pixels past the viewport edge while it animates in */
+html,
+body {
+  overflow-x: clip;
+}

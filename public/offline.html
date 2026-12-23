@@ -3,27 +3,152 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#E3FDFD">
+    <meta name="theme-color" content="#e3fdfd">
     <title>Offline | Abdul Rehman Khan</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
     <style>
-      :root { color-scheme: light dark; font-family: Manrope, "Segoe UI", sans-serif; background: #E3FDFD; color: #18383b; }
+      :root {
+        color-scheme: light;
+        --bg: #e3fdfd; --card: #f6ffff; --soft: #cbf1f5; --border: #b7e1e5;
+        --text: #18383b; --muted: #4c686b; --accent: #1c6469; --btn: #71c9ce; --btn-text: #123235;
+        --ok: #2f8a57;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #17251f; --card: #1f3027; --soft: #263d30; --border: #405646;
+        --text: #f3f4ec; --muted: #c5d1bd; --accent: #a3b49b; --btn: #a3b49b; --btn-text: #17251f;
+        --ok: #8fd0a3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          color-scheme: dark;
+          --bg: #17251f; --card: #1f3027; --soft: #263d30; --border: #405646;
+          --text: #f3f4ec; --muted: #c5d1bd; --accent: #a3b49b; --btn: #a3b49b; --btn-text: #17251f;
+          --ok: #8fd0a3;
+        }
+      }
       * { box-sizing: border-box; }
-      body { min-height: 100svh; display: grid; place-items: center; margin: 0; padding: 24px; }
-      main { width: min(100%, 560px); padding: clamp(30px, 8vw, 64px); border: 1px solid #b7e1e5; border-radius: 32px; background: #f6ffff; }
-      .mark { display: grid; width: 54px; height: 54px; place-items: center; margin-bottom: 30px; border-radius: 18px; background: #cbf1f5; font-weight: 800; letter-spacing: -.08em; }
-      .mark span { color: #247f85; }
-      p { color: #4c686b; line-height: 1.8; }
-      a { display: inline-flex; min-height: 46px; align-items: center; margin-top: 12px; padding: 0 20px; border-radius: 999px; background: #71c9ce; color: #123235; font-weight: 700; text-decoration: none; }
-      @media (prefers-color-scheme: dark) { :root { color-scheme: dark; background: #17251f; color: #f3f4ec; } main { border-color: #405646; background: #1f3027; } .mark { background: #263d30; } p { color: #c5d1bd; } a { background: #a3b49b; color: #17251f; } }
+      body {
+        position: relative; display: grid; min-height: 100svh; place-items: center; margin: 0; padding: 24px;
+        overflow: hidden; background: var(--bg); color: var(--text);
+        font-family: Manrope, "Segoe UI", system-ui, sans-serif;
+      }
+      .orb { position: absolute; z-index: 0; border-radius: 50%; border: 1px solid var(--border); opacity: .7;
+        background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.55), transparent 38%), radial-gradient(circle at 50% 42%, var(--card), var(--soft));
+        animation: float 9s ease-in-out infinite; }
+      .orb.a { width: 130px; height: 130px; top: 9%; left: 8%; }
+      .orb.b { width: 62px; height: 62px; top: 20%; right: 12%; animation-delay: -3s; animation-duration: 7s; }
+      .orb.c { width: 200px; height: 200px; bottom: -5%; right: 6%; animation-delay: -5s; animation-duration: 11s; opacity: .5; }
+      @keyframes float { 50% { transform: translateY(-16px); } }
+      main {
+        position: relative; z-index: 1; width: min(100%, 560px); padding: clamp(28px, 7vw, 52px);
+        border: 1px solid var(--border); border-radius: 28px; background: var(--card);
+        box-shadow: 0 34px 60px -42px var(--text); animation: in .6s cubic-bezier(.2,.8,.2,1) both;
+      }
+      @keyframes in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+      .mark { display: inline-grid; white-space: nowrap; width: 52px; height: 52px; place-items: center; margin-bottom: 26px; border-radius: 18px;
+        background: var(--soft); font-weight: 800; letter-spacing: -.08em; }
+      .mark span { color: var(--accent); }
+      .signal { position: relative; display: grid; width: 84px; height: 84px; place-items: center; margin: 0 0 22px; color: var(--accent); }
+      .signal::before, .signal::after { content: ""; position: absolute; inset: 0; border: 1.5px solid currentColor; border-radius: 50%;
+        opacity: 0; animation: ripple 2.8s ease-out infinite; }
+      .signal::after { animation-delay: 1.4s; }
+      @keyframes ripple { from { transform: scale(.55); opacity: .5; } to { transform: scale(1.2); opacity: 0; } }
+      .signal svg { position: relative; width: 38px; height: 38px; }
+      .eyebrow { margin: 0; color: var(--muted); font: 500 11px/1 "DM Mono", ui-monospace, monospace; letter-spacing: .14em; }
+      h1 { margin: 14px 0 0; font-size: clamp(30px, 7vw, 44px); line-height: 1.05; letter-spacing: -.045em; }
+      p.lead { margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+      .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 9px 15px; border: 1px solid var(--border);
+        border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+      .status.online .dot { background: var(--ok); animation: none; }
+      @keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      .btn { display: inline-flex; min-height: 46px; align-items: center; gap: 8px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px;
+        font: 700 13px/1 inherit; text-decoration: none; cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
+      .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+      .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .btn.primary { background: var(--btn); color: var(--btn-text); }
+      .btn.quiet { border-color: var(--border); background: transparent; color: var(--text); }
+      .btn svg { width: 15px; height: 15px; }
+      .btn.spin svg { animation: spin .8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
   </head>
   <body>
+    <span class="orb a" aria-hidden="true"></span>
+    <span class="orb b" aria-hidden="true"></span>
+    <span class="orb c" aria-hidden="true"></span>
+
     <main>
       <div class="mark" aria-hidden="true">AK<span>.</span></div>
-      <p>PORTFOLIO · OFFLINE</p>
-      <h1>You’re currently offline.</h1>
-      <p>Your connection is unavailable right now. Reconnect to explore the full portfolio and contact information.</p>
-      <a href="/">Try again</a>
+
+      <div class="signal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 12 5c-.9 0-1.8.1-2.6.3"/>
+          <path d="M5 12.5a10 10 0 0 1 3.2-2M19 12.5a10 10 0 0 0-5.3-2.4"/>
+          <path d="M8.5 16a5 5 0 0 1 2-1.1M15.5 16a5 5 0 0 0-1.2-.9"/>
+          <path d="M12 19.5h.01M3 3l18 18"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow">PORTFOLIO · OFFLINE</p>
+      <h1>You’re offline.</h1>
+      <p class="lead">There’s no connection right now. This page will reload the portfolio by itself as soon as you’re back online.</p>
+
+      <p class="status" id="status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="status-text">Waiting for a connection…</span></p>
+
+      <div class="actions">
+        <button class="btn primary" id="retry" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>
+          Try again
+        </button>
+        <a class="btn quiet" href="mailto:rummankhan125@gmail.com">Email me instead</a>
+      </div>
+
+      <footer>Abdul Rehman Khan · AI Engineer &amp; Full-Stack Developer</footer>
     </main>
+
+    <script>
+      (function () {
+        var status = document.getElementById("status");
+        var text = document.getElementById("status-text");
+        var retry = document.getElementById("retry");
+        var checking = false;
+
+        function goOnline() {
+          status.classList.add("online");
+          text.textContent = "Back online — loading the portfolio…";
+          setTimeout(function () { location.replace("/"); }, 500);
+        }
+
+        // Real reachability check: navigator.onLine alone can be wrong (e.g. Wi-Fi with no internet).
+        // /robots.txt is not cached by the service worker, so this always hits the network.
+        function check(manual) {
+          if (checking) return;
+          checking = true;
+          if (manual) { retry.classList.add("spin"); text.textContent = "Checking your connection…"; }
+          fetch("/robots.txt?probe=" + Date.now(), { cache: "no-store" })
+            .then(function (res) { if (res.ok) goOnline(); else throw new Error("not ok"); })
+            .catch(function () { text.textContent = "Still offline — waiting for a connection…"; })
+            .finally(function () { checking = false; retry.classList.remove("spin"); });
+        }
+
+        retry.addEventListener("click", function () { check(true); });
+        window.addEventListener("online", function () { check(false); });
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) check(false); });
+        setInterval(function () { if (!document.hidden) check(false); }, 8000);
+      })();
+    </script>
   </body>
 </html>

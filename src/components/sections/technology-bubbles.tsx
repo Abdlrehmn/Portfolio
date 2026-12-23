@@ -2,8 +2,9 @@
 
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import Image from "next/image";
 import { skills } from "@/data";
-import { verifiedSkillLogos, type SkillLogo } from "@/data/skill-logos";
+import { technologyLogos, type TechnologyLogo } from "@/data/skill-logos";
 
 type Variant = "wall" | "strip";
 
@@ -20,15 +21,9 @@ const config: Record<Variant, VariantConfig> = {
 
 // Only logos whose skill is listed in src/data/skills.ts are shown.
 const listedSkills = new Set(skills.flatMap((group) => group.items.map((item) => item.name)));
-const visibleLogos = verifiedSkillLogos.filter((logo) => listedSkills.has(logo.skill));
+const visibleLogos = technologyLogos.filter((logo) => listedSkills.has(logo.skill));
 
-// Bright brand colours (yellow, light blue) need a faint outline to stay visible on light bubbles.
-function isPale(hex: string): boolean {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5;
-}
-
-function splitIntoRows(logos: SkillLogo[], rowCount: number): SkillLogo[][] {
+function splitIntoRows(logos: TechnologyLogo[], rowCount: number): TechnologyLogo[][] {
   const size = Math.ceil(logos.length / rowCount);
   return Array.from({ length: rowCount }, (_, row) => logos.slice(row * size, (row + 1) * size)).filter(
     (row) => row.length > 0,
@@ -36,7 +31,7 @@ function splitIntoRows(logos: SkillLogo[], rowCount: number): SkillLogo[][] {
 }
 
 interface BubbleProps {
-  logo: SkillLogo;
+  logo: TechnologyLogo;
   id: string;
   row: number;
   selected: boolean;
@@ -45,8 +40,6 @@ interface BubbleProps {
 }
 
 const Bubble = memo(function Bubble({ logo, id, row, selected, focusable, onToggle }: BubbleProps) {
-  const ink = logo.dark ? "var(--bubble-ink)" : logo.hex;
-
   return (
     <li className="bubble-item">
       <button
@@ -54,7 +47,6 @@ const Bubble = memo(function Bubble({ logo, id, row, selected, focusable, onTogg
         className="bubble-btn"
         data-id={id}
         data-selected={selected ? "true" : undefined}
-        data-pale={isPale(logo.hex) ? "" : undefined}
         aria-label={focusable ? logo.name : undefined}
         aria-pressed={focusable ? selected : undefined}
         aria-hidden={focusable ? undefined : true}
@@ -62,9 +54,7 @@ const Bubble = memo(function Bubble({ logo, id, row, selected, focusable, onTogg
         onClick={() => onToggle(id, row)}
       >
         <span className="bubble-orb" aria-hidden="true" />
-        <svg className="bubble-logo" viewBox="0 0 24 24" fill={ink} role="presentation" focusable="false">
-          <path d={logo.path} />
-        </svg>
+        <Image className="bubble-logo" src={logo.src} width={32} height={32} alt={focusable ? logo.accessibleLabel : ""} />
         <span className="bubble-label" aria-hidden="true">
           {logo.name}
         </span>

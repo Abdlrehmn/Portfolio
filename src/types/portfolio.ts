@@ -23,7 +23,6 @@ export type SkillLearningStatus = "exploring" | "learning" | "practicing";
 
 export interface SkillTechnology {
   name: string;
-  icon: string;
   description: string;
   learningStatus: SkillLearningStatus;
 }
@@ -31,6 +30,19 @@ export interface SkillTechnology {
 export interface SkillGroup {
   category: SkillCategory;
   items: SkillTechnology[];
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+  icon: "discover" | "plan" | "design" | "build" | "test" | "launch";
+}
+
+export interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface Project {

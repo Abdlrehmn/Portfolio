@@ -8,8 +8,8 @@ export const revealTransition: Transition = {
 };
 
 export const revealVariants: Variants = {
-  hidden: { opacity: 1, y: 16 },
-  visible: { opacity: 1, y: 0, transition: revealTransition },
+  hidden: { opacity: 1, y: 22, rotateX: 7, transformPerspective: 1000 },
+  visible: { opacity: 1, y: 0, rotateX: 0, transformPerspective: 1000, transition: revealTransition },
 };
 
 export const staggerContainerVariants: Variants = {

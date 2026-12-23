@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "@/data";
@@ -11,13 +11,16 @@ const links = [
   ["Home", "home"],
   ["About", "about"],
   ["Skills", "skills"],
-  ["Experience", "experience"],
   ["Projects", "projects"],
+  ["Experience", "experience"],
+  ["Process", "process"],
+  ["FAQ", "faq"],
 ] as const;
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -40,7 +43,10 @@ export function SiteHeader() {
     if (!isOpen) return;
 
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuToggleRef.current?.focus();
+      }
     };
 
     window.addEventListener("keydown", closeOnEscape);
@@ -65,6 +71,7 @@ export function SiteHeader() {
         </a>
 
         <motion.button
+          ref={menuToggleRef}
           className="menu-toggle"
           type="button"
           aria-expanded={isOpen}

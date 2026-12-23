@@ -15,7 +15,7 @@ export function ContactSection() {
           <div className="contact-orb" aria-hidden="true" />
 
           <div className="contact-copy">
-            <p className="eyebrow">07 — YOUR TURN</p>
+            <p className="eyebrow">09 — YOUR TURN</p>
             <h2 id="contact-title">
               Have an idea?
               <br />
