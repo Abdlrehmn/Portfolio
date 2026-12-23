@@ -2,7 +2,6 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { contact } from "@/data";
 import { MotionButton } from "@/components/ui/motion-button";
 
 type ContactField = "name" | "email" | "subject" | "message";
@@ -14,15 +13,18 @@ const fieldIds: Record<ContactField, string> = {
   message: "contact-message",
 };
 
-const initialFeedback = `Your email app will open a draft to ${contact.email}.`;
+const initialFeedback = "Send me a message and I’ll get back to you.";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const web3FormsAccessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
 export function ContactForm() {
   const [feedback, setFeedback] = useState(initialFeedback);
   const [invalidField, setInvalidField] = useState<ContactField | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hasSubmissionError, setHasSubmissionError] = useState(false);
   const reduceMotion = useReducedMotion();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const form = event.currentTarget;
@@ -49,12 +51,44 @@ export function ContactForm() {
       return;
     }
 
-    const body = `From: ${values.name} (${values.email})\n\n${values.message}`;
-    const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
-
     setInvalidField(null);
-    setFeedback("Your email app should open with the message ready to send.");
-    window.location.href = mailto;
+    if (!web3FormsAccessKey) {
+      setHasSubmissionError(true);
+      setFeedback("The contact form is not configured yet. Please use the email link instead.");
+      return;
+    }
+
+    setHasSubmissionError(false);
+    setIsSubmitting(true);
+    setFeedback("Sending your message…");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ ...values, access_key: web3FormsAccessKey }),
+      });
+      const result: { success?: boolean; message?: string } = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Your message could not be sent. Please try again.");
+      }
+
+      form.reset();
+      setFeedback("Thanks for reaching out. Your message has been sent.");
+    } catch (error) {
+      setHasSubmissionError(true);
+      setFeedback(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again or use the email link.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function clearError(event: ChangeEvent<HTMLFormElement>) {
@@ -128,15 +162,16 @@ export function ContactForm() {
         placeholder="Tell me a little about it..."
       />
 
-      <MotionButton className="button button-primary form-submit" type="submit">
-        Prepare email <span className="button-arrow" aria-hidden="true">↗</span>
+      <MotionButton className="button button-primary form-submit" type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Sending…" : "Send message"}
+        {!isSubmitting && <span className="button-arrow" aria-hidden="true">↗</span>}
       </MotionButton>
-      <div id="contact-feedback" aria-live={invalidField ? "assertive" : "polite"}>
+      <div id="contact-feedback" aria-live={invalidField || hasSubmissionError ? "assertive" : "polite"}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.p
             key={feedback}
-            className={`form-feedback${invalidField ? " is-error" : ""}`}
-            role={invalidField ? "alert" : "status"}
+            className={`form-feedback${invalidField || hasSubmissionError ? " is-error" : ""}`}
+            role={invalidField || hasSubmissionError ? "alert" : "status"}
             initial={reduceMotion ? false : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -3 }}
